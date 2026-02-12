@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>信喵之野望 - 貓咪戰國策略遊戲</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ========== 載入畫面 ========== -->
+  <div id="loading-screen" class="screen active">
+    <div class="loading-content">
+      <div class="game-logo">
+        <h1 class="logo-text">信喵之野望</h1>
+        <p class="logo-sub">~ 戰國貓咪物語 ~</p>
+      </div>
+      <div class="loading-cat">🐱</div>
+      <div class="loading-bar-container">
+        <div class="loading-bar" id="loading-bar"></div>
+      </div>
+      <p class="loading-text" id="loading-text">讀取中...</p>
+      <button class="btn btn-primary btn-large" id="btn-start" style="display:none">開始遊戲</button>
+    </div>
+  </div>
+
+  <!-- ========== 主介面 ========== -->
+  <div id="main-screen" class="screen">
+    <!-- 頂部資源列 -->
+    <div class="top-bar">
+      <div class="player-info">
+        <span class="player-name" id="player-name">新米大名</span>
+        <span class="player-level">Lv.<span id="player-level">1</span></span>
+      </div>
+      <div class="resources">
+        <div class="resource" title="金幣">
+          <span class="resource-icon">💰</span>
+          <span id="res-gold">1000</span>
+        </div>
+        <div class="resource" title="糧食">
+          <span class="resource-icon">🍚</span>
+          <span id="res-food">500</span>
+        </div>
+        <div class="resource" title="小判">
+          <span class="resource-icon">🪙</span>
+          <span id="res-koban">10</span>
+        </div>
+        <div class="resource" title="體力">
+          <span class="resource-icon">⚡</span>
+          <span id="res-stamina">50/50</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 經驗條 -->
+    <div class="exp-bar-container">
+      <div class="exp-bar" id="exp-bar" style="width:0%"></div>
+      <span class="exp-text" id="exp-text">0 / 100</span>
+    </div>
+
+    <!-- 主內容區域 -->
+    <div class="main-content" id="main-content">
+      <!-- 由 JS 動態載入 -->
+    </div>
+
+    <!-- 底部導航 -->
+    <div class="bottom-nav">
+      <button class="nav-btn active" data-scene="home" id="nav-home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">主城</span>
+      </button>
+      <button class="nav-btn" data-scene="team" id="nav-team">
+        <span class="nav-icon">🐱</span>
+        <span class="nav-label">武將</span>
+      </button>
+      <button class="nav-btn" data-scene="battle" id="nav-battle">
+        <span class="nav-icon">⚔️</span>
+        <span class="nav-label">合戰</span>
+      </button>
+      <button class="nav-btn" data-scene="gacha" id="nav-gacha">
+        <span class="nav-icon">🎴</span>
+        <span class="nav-label">召喚</span>
+      </button>
+      <button class="nav-btn" data-scene="base" id="nav-base">
+        <span class="nav-icon">🏯</span>
+        <span class="nav-label">內政</span>
+      </button>
+      <button class="nav-btn" data-scene="arena" id="nav-arena">
+        <span class="nav-icon">🏟️</span>
+        <span class="nav-label">貓場所</span>
+      </button>
+      <button class="nav-btn" data-scene="codex" id="nav-codex">
+        <span class="nav-icon">📖</span>
+        <span class="nav-label">武鑑</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========== 戰鬥畫面 ========== -->
+  <div id="battle-screen" class="screen">
+    <div class="battle-header">
+      <div class="battle-info">
+        <span id="battle-region-name"></span>
+        <span id="battle-weather"></span>
+      </div>
+      <div class="battle-turn">回合 <span id="battle-turn">1</span></div>
+    </div>
+
+    <div class="battle-field">
+      <!-- 敵方 -->
+      <div class="battle-side enemy-side">
+        <h3 class="side-label">敵軍</h3>
+        <div class="battle-formation" id="enemy-formation"></div>
+        <div class="battle-units" id="enemy-units"></div>
+      </div>
+
+      <!-- 中間效果區 -->
+      <div class="battle-center">
+        <div class="battle-log" id="battle-log"></div>
+      </div>
+
+      <!-- 我方 -->
+      <div class="battle-side player-side">
+        <h3 class="side-label">我軍</h3>
+        <div class="battle-formation" id="player-formation"></div>
+        <div class="battle-units" id="player-units"></div>
+      </div>
+    </div>
+
+    <div class="battle-actions">
+      <button class="btn btn-battle" id="btn-battle-auto">自動戰鬥</button>
+      <button class="btn btn-battle" id="btn-battle-skill">技能</button>
+      <button class="btn btn-battle btn-ougi" id="btn-battle-ougi">奧義</button>
+      <button class="btn btn-battle" id="btn-battle-retreat">撤退</button>
+    </div>
+  </div>
+
+  <!-- ========== 彈窗 / 模態框 ========== -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title"></h2>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- ========== 通知 ========== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ========== 抽卡動畫 ========== -->
+  <div class="gacha-animation-overlay" id="gacha-overlay" style="display:none">
+    <div class="gacha-animation" id="gacha-animation"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/battle.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
