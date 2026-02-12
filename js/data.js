@@ -309,6 +309,202 @@ const GameData = {
       troop: 'ashigaru', skills: ['heal'],
       desc: '懂得草藥知識的貓醫師。',
       sprite: '😸', bgColor: '#1E8449'
+    },
+    // ---- 新增極（UR）級武將 ----
+    {
+      id: 'imagawa_yoshimoto', name: '今川喵元', rarity: 'ur', cost: 4,
+      title: '東海道霸者', clan: '今川家',
+      baseStats: { atk: 72, def: 78, spd: 60, int: 88, str: 92 },
+      troop: 'ashigaru', skills: ['inspire', 'tactics', 'predict'],
+      desc: '東海道最強的名門大名，文武雙全的蹴鞠愛好者。',
+      sprite: '😺', bgColor: '#D4AC0D'
+    },
+    {
+      id: 'chosokabe_motochika', name: '長宗我部喵親', rarity: 'ur', cost: 4,
+      title: '鬼若子', clan: '長宗我部家',
+      baseStats: { atk: 82, def: 72, spd: 78, int: 75, str: 80 },
+      troop: 'ashigaru', skills: ['war_cry', 'iron_wall', 'tactics'],
+      desc: '四國統一的豪傑，從軟弱少年蛻變為一方霸主。',
+      sprite: '😼', bgColor: '#1E8449'
+    },
+    {
+      id: 'uesugi_kagetora', name: '上杉喵虎', rarity: 'ur', cost: 4,
+      title: '北條之龍', clan: '上杉家',
+      baseStats: { atk: 80, def: 75, spd: 85, int: 70, str: 72 },
+      troop: 'cavalry', skills: ['blitz', 'evasion', 'double_strike'],
+      desc: '北條家出身的悲劇王子，御館之亂的主角。',
+      sprite: '😾', bgColor: '#5B2C6F'
+    },
+    // ---- 新增稀（SR）級武將 ----
+    {
+      id: 'takeda_katsuyori', name: '武田喵賴', rarity: 'sr', cost: 3,
+      title: '甲斐之子', clan: '武田家',
+      baseStats: { atk: 80, def: 55, spd: 75, int: 50, str: 55 },
+      troop: 'cavalry', skills: ['slash', 'frenzy', 'quick_step'],
+      desc: '武田信玄之子，長篠合戰的悲運武將。',
+      sprite: '🐱', bgColor: '#922B21'
+    },
+    {
+      id: 'uesugi_kagekatsu', name: '上杉喵勝', rarity: 'sr', cost: 3,
+      title: '義之繼承者', clan: '上杉家',
+      baseStats: { atk: 70, def: 72, spd: 65, int: 68, str: 75 },
+      troop: 'ashigaru', skills: ['iron_wall', 'fortify', 'inspire'],
+      desc: '上杉謙信的養子，沉默寡言的堅毅大名。',
+      sprite: '😸', bgColor: '#2471A3'
+    },
+    {
+      id: 'matsunaga_hisahide', name: '松永喵秀', rarity: 'sr', cost: 3,
+      title: '梟雄', clan: '松永家',
+      baseStats: { atk: 68, def: 50, spd: 72, int: 88, str: 85 },
+      troop: 'gunner', skills: ['ambush_skill', 'weaken', 'predict'],
+      desc: '燒毀東大寺的梟雄，以平蜘蛛茶釜自爆而終。',
+      sprite: '😼', bgColor: '#4A235A'
+    },
+    {
+      id: 'shibata_katsuie', name: '柴田喵家', rarity: 'sr', cost: 3,
+      title: '鬼柴田', clan: '織田家',
+      baseStats: { atk: 85, def: 70, spd: 55, int: 50, str: 52 },
+      troop: 'ashigaru', skills: ['slash', 'war_cry', 'iron_wall'],
+      desc: '織田家第一猛將，瓶割柴田之名威震天下。',
+      sprite: '😾', bgColor: '#641E16'
+    },
+    {
+      id: 'otani_yoshitsugu', name: '大谷喵繼', rarity: 'sr', cost: 3,
+      title: '義之將', clan: '豐臣家',
+      baseStats: { atk: 58, def: 65, spd: 55, int: 82, str: 80 },
+      troop: 'ashigaru', skills: ['fortify', 'inspire', 'heal'],
+      desc: '關原之戰為友情而戰的義之將，三成最好的朋友。',
+      sprite: '😸', bgColor: '#7D6608'
+    },
+    {
+      id: 'tachibana_muneshige', name: '立花喵茂', rarity: 'sr', cost: 3,
+      title: '西國無雙', clan: '立花家',
+      baseStats: { atk: 82, def: 65, spd: 80, int: 60, str: 58 },
+      troop: 'cavalry', skills: ['blitz', 'double_strike', 'quick_step'],
+      desc: '被豐臣秀吉譽為「西國無雙」的猛將。',
+      sprite: '😼', bgColor: '#1B4F72'
+    },
+    {
+      id: 'ishida_mitsunari', name: '石田喵成', rarity: 'sr', cost: 3,
+      title: '佐和山之主', clan: '豐臣家',
+      baseStats: { atk: 50, def: 55, spd: 60, int: 85, str: 88 },
+      troop: 'ashigaru', skills: ['tactics', 'weaken', 'inspire'],
+      desc: '豐臣家的忠臣，關原西軍的總大將。',
+      sprite: '🐱', bgColor: '#6C3483'
+    },
+    {
+      id: 'shimazu_toyohisa', name: '島津喵久', rarity: 'sr', cost: 3,
+      title: '捨奸之將', clan: '島津家',
+      baseStats: { atk: 88, def: 58, spd: 78, int: 45, str: 48 },
+      troop: 'ashigaru', skills: ['flame_claw', 'frenzy', 'last_stand'],
+      desc: '關原撤退戰中殿後犧牲的勇猛青年將領。',
+      sprite: '😾', bgColor: '#B03A2E'
+    },
+    // ---- 新增珍（R）級武將 ----
+    {
+      id: 'yamanaka_shikanosuke', name: '山中喵之介', rarity: 'rare', cost: 2,
+      title: '三日月之祈', clan: '尼子家',
+      baseStats: { atk: 72, def: 48, spd: 70, int: 50, str: 52 },
+      troop: 'ashigaru', skills: ['slash', 'frenzy'],
+      desc: '向三日月許願的忠臣，誓言復興尼子家。',
+      sprite: '😼', bgColor: '#1A5276'
+    },
+    {
+      id: 'saika_magoichi', name: '雜賀喵一', rarity: 'rare', cost: 2,
+      title: '鐵砲頭領', clan: '雜賀眾',
+      baseStats: { atk: 78, def: 42, spd: 60, int: 55, str: 58 },
+      troop: 'gunner', skills: ['flame_claw', 'double_strike'],
+      desc: '紀伊國最強鐵砲傭兵集團的頭領。',
+      sprite: '😼', bgColor: '#784212'
+    },
+    {
+      id: 'mori_ranmaru', name: '森喵丸', rarity: 'rare', cost: 2,
+      title: '信長的寵臣', clan: '織田家',
+      baseStats: { atk: 65, def: 50, spd: 75, int: 60, str: 55 },
+      troop: 'ashigaru', skills: ['quick_step', 'evasion'],
+      desc: '容貌端麗、武藝出眾的信長近侍。',
+      sprite: '😺', bgColor: '#D35400'
+    },
+    {
+      id: 'nene', name: '喵寧', rarity: 'rare', cost: 2,
+      title: '北政所', clan: '豐臣家',
+      baseStats: { atk: 35, def: 55, spd: 55, int: 80, str: 70 },
+      troop: 'ashigaru', skills: ['heal', 'purify'],
+      desc: '秀吉的正室，賢內助中的賢內助。',
+      sprite: '😺', bgColor: '#E91E63'
+    },
+    {
+      id: 'mogami_yoshiaki', name: '最上喵光', rarity: 'rare', cost: 2,
+      title: '出羽之狐', clan: '最上家',
+      baseStats: { atk: 58, def: 55, spd: 62, int: 78, str: 75 },
+      troop: 'ashigaru', skills: ['tactics', 'ambush_skill'],
+      desc: '以謀略擴張領土的出羽大名。',
+      sprite: '🐱', bgColor: '#7B7D7D'
+    },
+    {
+      id: 'ukita_hideie', name: '宇喜多喵家', rarity: 'rare', cost: 2,
+      title: '備前宰相', clan: '宇喜多家',
+      baseStats: { atk: 68, def: 60, spd: 58, int: 55, str: 52 },
+      troop: 'ashigaru', skills: ['slash', 'iron_wall'],
+      desc: '豐臣五大老之一，關原西軍的主力。',
+      sprite: '🐱', bgColor: '#1F618D'
+    },
+    {
+      id: 'tachibana_ginchiyo', name: '立花喵千代', rarity: 'rare', cost: 2,
+      title: '雷神之女', clan: '立花家',
+      baseStats: { atk: 70, def: 55, spd: 68, int: 62, str: 55 },
+      troop: 'ashigaru', skills: ['slash', 'quick_step'],
+      desc: '繼承雷神之力的女城主，立花道雪之女。',
+      sprite: '😺', bgColor: '#F4D03F'
+    },
+    {
+      id: 'kobayakawa_hideaki', name: '小早川喵秋', rarity: 'rare', cost: 2,
+      title: '裏切者', clan: '小早川家',
+      baseStats: { atk: 55, def: 52, spd: 60, int: 48, str: 58 },
+      troop: 'gunner', skills: ['ambush_skill', 'evasion'],
+      desc: '關原之戰的關鍵叛變者，改變了戰局。',
+      sprite: '🐱', bgColor: '#839192'
+    },
+    // ---- 新增普（N）級武將 ----
+    {
+      id: 'ashigaru_cat2', name: '足輕喵六郎', rarity: 'common', cost: 1,
+      title: '槍足輕', clan: '浪人',
+      baseStats: { atk: 48, def: 42, spd: 38, int: 28, str: 32 },
+      troop: 'ashigaru', skills: ['slash'],
+      desc: '持長槍的足輕貓兵。',
+      sprite: '🐱', bgColor: '#808B96'
+    },
+    {
+      id: 'cavalry_cat2', name: '騎馬喵七郎', rarity: 'common', cost: 1,
+      title: '輕騎兵', clan: '浪人',
+      baseStats: { atk: 46, def: 32, spd: 55, int: 28, str: 30 },
+      troop: 'cavalry', skills: ['quick_step'],
+      desc: '速度出眾的輕騎兵貓。',
+      sprite: '🐱', bgColor: '#A6ACAF'
+    },
+    {
+      id: 'gunner_cat2', name: '鐵砲喵八郎', rarity: 'common', cost: 1,
+      title: '狙擊手', clan: '浪人',
+      baseStats: { atk: 58, def: 28, spd: 32, int: 38, str: 32 },
+      troop: 'gunner', skills: ['slash'],
+      desc: '瞄準精確的鐵砲狙擊貓。',
+      sprite: '🐱', bgColor: '#616A6B'
+    },
+    {
+      id: 'merchant_cat1', name: '商人喵九郎', rarity: 'common', cost: 1,
+      title: '行商人', clan: '浪人',
+      baseStats: { atk: 32, def: 38, spd: 45, int: 50, str: 48 },
+      troop: 'ashigaru', skills: ['heal'],
+      desc: '走遍諸國的行商貓，懂得各種情報。',
+      sprite: '😸', bgColor: '#B7950B'
+    },
+    {
+      id: 'farmer_cat1', name: '農民喵十郎', rarity: 'common', cost: 1,
+      title: '地下人', clan: '浪人',
+      baseStats: { atk: 42, def: 48, spd: 35, int: 32, str: 35 },
+      troop: 'ashigaru', skills: ['iron_wall'],
+      desc: '被徵召上戰場的農民貓，意外的堅韌。',
+      sprite: '🐱', bgColor: '#6E2C00'
     }
   ],
 
